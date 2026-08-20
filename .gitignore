@@ -1,1 +1,8 @@
 .env
+
+# Personal agent files (keep your own local copies)
+soul.md
+memory.md
+agent.md
+PERSONAL_AGENT.md
+memory/

@@ -40,14 +40,18 @@ KZ-Agent connects to any **OpenAI-compatible API** (like [LM Studio](https://lms
 kz-agent/
   test_ai_chat.py          # Main application (full-featured agent)
   test_ai_chat_backup.py   # Minimal backup chat client (no tools)
-  memory.md                # Durable personal memories (user-edited)
-  soul.md                  # Agent personality & values
-  PERSONAL_AGENT.md        # Documentation for the personal agent setup
+  examples/                # Template files — copy these to set up your agent
+    soul.md                # Personality template (edit with your own)
+    memory.md              # Memory template (edit with your own)
+    agent.md               # Operating rules template (edit with your own)
+    PERSONAL_AGENT.md      # Agent setup documentation template
   prompts.jsonl            # Sample prompts for benchmarking
   mcp_servers.example.json # Example MCP server configuration
   .env                     # API keys and config (git-ignored)
-  .gitignore               # Excludes .env from version control
+  .gitignore               # Excludes .env and personal files from version control
 ```
+
+> **Note:** Your personal files (`soul.md`, `memory.md`, `agent.md`, `PERSONAL_AGENT.md`) are **not included** in the repository. They are git-ignored to keep your private data out of public repos. The `examples/` folder contains templates you can customize.
 
 ---
 
@@ -58,7 +62,7 @@ kz-agent/
 - **Python 3.10+**
 - A running OpenAI-compatible API server (e.g., LM Studio on `http://127.0.0.1:8888`)
 
-### Install Dependencies
+### 1. Install Dependencies
 
 ```bash
 pip install requests
@@ -70,7 +74,30 @@ Optional (for rich terminal UI):
 pip install rich prompt_toolkit
 ```
 
-### Configure
+### 2. Set Up Your Personal Agent Files
+
+The agent needs four personal Markdown files to function. Templates are provided in the `examples/` folder. Copy them to the project root and customize:
+
+```bash
+# Copy template files to the project root
+cp examples/soul.md .
+cp examples/memory.md .
+cp examples/agent.md .
+cp examples/PERSONAL_AGENT.md .
+```
+
+Now edit each file with your own information:
+
+| File | What to put in it |
+|---|---|
+| **`soul.md`** | Your agent's personality — tone, values, how it should behave |
+| **`memory.md`** | Your preferences, project details, goals — things the agent should remember |
+| **`agent.md`** | Operating rules — safety boundaries, planning style, communication preferences |
+| **`PERSONAL_AGENT.md`** | Documentation about the agent setup (optional, keep as-is or customize) |
+
+**Why is this separate?** Your personal data (preferences, projects, personality) is private. These files are excluded from the git repository via `.gitignore` so you can safely customize them without pushing personal info to a public repo.
+
+### 3. Configure the API
 
 Create a `.env` file in the project root:
 
@@ -87,7 +114,7 @@ Or pass flags directly:
 python test_ai_chat.py --model my-model --temperature 0.4
 ```
 
-### Run
+### 4. Run
 
 ```bash
 python test_ai_chat.py
@@ -240,7 +267,8 @@ Multi-line input: end a line with `\` to continue on the next line.
 
 ## Safety
 
-- The `.env` file is git-ignored to prevent credential leaks.
+- Personal files (`soul.md`, `memory.md`, `agent.md`, `PERSONAL_AGENT.md`) are **git-ignored** — your private data never gets pushed to public repos.
+- The `.env` file is also git-ignored to prevent credential leaks.
 - The `remember` function rejects entries containing keywords like `api_key`, `password`, `secret`, `token`, `private key`, or `credential`.
 - Shell commands require explicit user confirmation and reject dangerous operations (`rm`, `sudo`, command chaining, redirects).
 - MCP servers run locally with your user permissions — only configure trusted servers.
