@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "your-server": {
+      "command": "your-mcp-server-command",
+      "args": [],
+      "env": {}
+    }
+  }
+}
